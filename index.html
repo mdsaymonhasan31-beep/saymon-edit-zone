@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saymon Edit Zone</title>
+<style>
+body{background:#0a0a0a;color:white;font-family:sans-serif;margin:0;padding-bottom:80px}
+.header{display:flex;justify-content:space-between;padding:12px;background:#111;align-items:center}
+.header b{color:#a855f7;font-size:19px}
+.export{background:#a855f7;color:white;border:none;padding:9px 18px;border-radius:20px;font-weight:bold}
+.video-box{margin:12px;background:#222;height:300px;border-radius:12px;position:relative;overflow:hidden}
+video{width:100%;height:100%;object-fit:cover}
+#caption{position:absolute;bottom:20px;width:100%;text-align:center;font-size:22px;font-weight:bold;text-shadow:2px 2px 4px black}
+.timeline{background:#1a1a1a;margin:12px;padding:10px;border-radius:10px;white-space:nowrap;overflow-x:auto}
+.clip{display:inline-block;width:90px;height:60px;background:#333;border:2px solid #a855f7;border-radius:8px;margin-right:6px;text-align:center;line-height:60px;font-size:12px}
+.section{padding:0 12px}
+.filters,.musics{display:flex;gap:10px;overflow-x:auto;padding:10px 0}
+.filter{min-width:72px;height:72px;border-radius:10px;text-align:center;line-height:72px;font-size:11px;cursor:pointer}
+.music{min-width:110px;height:45px;background:#222;border:1px solid #a855f7;border-radius:20px;text-align:center;line-height:45px;font-size:12px;cursor:pointer}
+input{width:100%;padding:10px;border-radius:10px;border:none;margin:8px 0;background:#222;color:white}
+.tools{display:flex;justify-content:space-around;background:#111;padding:14px 0;position:fixed;bottom:0;width:100%}
+.tools button{background:none;border:none;color:white;font-size:13px}
+</style>
+</head>
+<body>
+<div class="header"><b>Saymon Edit Zone</b><button class="export">Export</button></div>
+<div class="video-box"><video id="myVideo" controls><source src="your-video.mp4"></video><div id="caption"></div></div>
+<div class="timeline"><div class="clip">Clip 1</div><div class="clip">Clip 2</div><div class="clip">Clip 3</div><div class="clip">Clip 4</div></div>
+<div class="section">
+<p><b>Filters</b></p>
+<div class="filters">
+<div class="filter" style="background:#444" onclick="setFilter('none')">Original</div>
+<div class="filter" style="background:#666" onclick="setFilter('brightness(1.4) saturate(1.3)')">Bright</div>
+<div class="filter" style="background:#222" onclick="setFilter('brightness(0.7) contrast(1.4)')">Dark</div>
+<div class="filter" style="background:#3b82f6" onclick="setFilter('hue-rotate(180deg) saturate(1.2)')">Cool</div>
+<div class="filter" style="background:#f59e0b" onclick="setFilter('sepia(0.5) brightness(1.1)')">Warm</div>
+<div class="filter" style="background:#8b5cf6" onclick="setFilter('sepia(0.8) contrast(1.1)')">Vintage</div>
+</div>
+<p><b>Text / Caption</b></p>
+<input type="text" placeholder="এখানে ক্যাপশন লিখো..." oninput="document.getElementById('caption').innerText=this.value">
+</div>
+<div class="tools"><button>Filters</button><button>Music</button><button>Text</button><button>Trim</button><button>Effects</button></div>
+<script>function setFilter(f){document.getElementById('myVideo').style.filter=f;}</script>
+</body>
+</html>
